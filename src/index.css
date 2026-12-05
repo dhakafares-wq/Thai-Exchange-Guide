@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ivory: #FAF8F1;
+  --color-ivory-card: #FFFFFF;
+  --color-ivory-muted: #F1EDE0;
+  --color-jade: #06483B;
+  --color-jade-dark: #04332A;
+  --color-ink: #172722;
+  --color-ink-muted: #4C5D57;
+  --color-marigold: #FFC653;
+  --color-marigold-edge: #D99F2B;
+  --color-border-warm: #E2DCCB;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F1;
+    color: #172722;
+  }
+
+  html.dark {
+    background-color: #0B1512;
+    color: #F3EFE3;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle calm scrollbar matching light/dark jade palette */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(6, 72, 59, 0.24);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(122, 228, 191, 0.24);
+}
+
+.tactile-btn {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn,
+  .tactile-btn:hover:not(:disabled),
+  .tactile-btn:active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
